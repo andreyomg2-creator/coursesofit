@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши сервисы | IT-Academy</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --text: #f1f5f9;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        h1 { color: var(--accent); font-size: 2.5rem; margin-bottom: 40px; }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .service-card h3 { color: var(--accent); margin-top: 0; }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--accent);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .service-link:hover { opacity: 0.9; }
+
+        .back-btn {
+            margin-bottom: 40px;
+            padding: 12px 25px;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--text);
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">← Вернуться на главную</a>
+
+    <h1 data-aos="fade-down">Полезные IT-Сервисы</h1>
+
+    <div class="services-container">
+        <div class="service-card" data-aos="zoom-in">
+            <h3>🌐 Прокси и Сеть</h3>
+            <p>Списки прокси, проверка портов и пинг-тесты.</p>
+            <a href="https://spys.one/proxys/" target="_blank" class="service-link">Proxy List</a>
+            <a href="https://2ip.ru/port-scanner/" target="_blank" class="service-link">Port Scanner</a>
+        </div>
+
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+            <h3>🔒 Безопасность</h3>
+            <p>Проверка утечек DNS, WebRTC и взломов почты.</p>
+            <a href="https://whoer.net/ru" target="_blank" class="service-link">Whoer Check</a>
+            <a href="https://haveibeenpwned.com/" target="_blank" class="service-link">Pwned?</a>
+        </div>
+
+        <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+            <h3>🚀 Инструменты</h3>
+            <p>Узнать свой IP, проверить скорость или владельца домена.</p>
+            <a href="https://2ip.ru/" target="_blank" class="service-link">My IP</a>
+            <a href="https://www.speedtest.net/" target="_blank" class="service-link">Speed Test</a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>

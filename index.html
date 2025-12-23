@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-Academy | Обучение и Инструменты</title>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --text: #f1f5f9;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding-bottom: 140px; /* Отступ для корзины */
+        }
+
+        /* Навигация */
+        nav {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav .logo { font-weight: bold; font-size: 1.4rem; color: var(--accent); }
+        nav .links a { color: var(--text); text-decoration: none; margin-left: 20px; font-size: 0.85rem; transition: 0.3s; text-transform: uppercase; }
+        nav .links a:hover { color: var(--accent); }
+
+        /* Шапка */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle at center, #1e293b 0%, var(--bg) 100%);
+        }
+
+        .header-img {
+            max-width: 800px;
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        header h1 { font-size: 3.5rem; margin: 0; color: var(--accent); }
+
+        .section { max-width: 1100px; margin: 60px auto; padding: 40px 20px; }
+        h2 { color: var(--accent); font-size: 2.2rem; text-align: center; margin-bottom: 40px; }
+
+        /* Курсы */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .course-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+        .price { font-size: 2rem; font-weight: bold; color: var(--accent); margin: 20px 0; }
+
+        /* Отзывы */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 24px;
+            transition: 0.4s;
+        }
+
+        .review-card:hover { border-color: var(--accent); transform: scale(1.02); }
+        .stars { color: #ffb800; margin-bottom: 15px; }
+        .review-author { font-size: 1.2rem; font-weight: 700; color: #fff; display: block; }
+        .review-course { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; margin-bottom: 15px; display: block; }
+
+        /* Корзина */
+        .cart-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(15px);
+            padding: 20px 0; border-top: 2px solid var(--accent); 
+            display: flex; flex-direction: column; align-items: center; z-index: 2000;
+            box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .cart-item-tag {
+            background: rgba(56, 189, 248, 0.2); border: 1px solid var(--accent);
+            padding: 4px 12px; border-radius: 20px; margin: 5px; display: flex; align-items: center; gap: 8px;
+        }
+
+        .remove-btn { color: var(--danger); cursor: pointer; border: none; background: none; font-weight: bold; font-size: 1.2rem; }
+
+        .btn { padding: 15px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; }
+
+        footer { background: #0a0f1d; padding: 60px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+        .contact-item { display: inline-block; margin: 10px 20px; color: var(--text); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<nav data-aos="fade-down">
+    <div class="logo">IT-Academy</div>
+    <div class="links">
+        <a href="what-is-it.html" target="_blank">Что такое IT?</a>
+        <a href="#courses">Курсы</a>
+        <a href="services.html" target="_blank">Сервисы</a> 
+        <a href="#reviews">Отзывы</a> 
+        <a href="#contacts">Контакты</a>
+    </div>
+</nav>
+
+<header>
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="IT Workspace" class="header-img" data-aos="zoom-in">
+    <h1 data-aos="fade-up">IT-Academy</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Твой путь в мир технологий начинается здесь</p>
+</header>
+
+<div id="courses" class="container">
+    <div class="course-card" data-aos="fade-up" data-aos-delay="100">
+        <h2>Python Start</h2>
+        <div class="price">5 000 ₽</div>
+        <button class="btn" style="background: var(--accent); color: var(--bg); width: 100%;" onclick="addToCart('Python', 5000)">Выбрать курс</button>
+    </div>
+    <div class="course-card" data-aos="fade-up" data-aos-delay="200">
+        <h2>C++ Engineer</h2>
+        <div class="price">10 000 ₽</div>
+        <button class="btn" style="background: var(--accent); color: var(--bg); width: 100%;" onclick="addToCart('C++', 10000)">Выбрать курс</button>
+    </div>
+    <div class="course-card" data-aos="fade-up" data-aos-delay="300">
+        <h2>JS Fullstack</h2>
+        <div class="price">15 000 ₽</div>
+        <button class="btn" style="background: var(--accent); color: var(--bg); width: 100%;" onclick="addToCart('JS', 15000)">Выбрать курс</button>
+    </div>
+</div>
+
+<section id="reviews" class="section">
+    <h2 data-aos="fade-up">Что говорят наши студенты</h2>
+    <div class="reviews-grid">
+        <div class="review-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="stars">★★★★★</div>
+            <span class="review-author">Александр Б.</span>
+            <span class="review-course">Python Developer</span>
+            <p class="review-text">«Курс превзошел ожидания. Подача материала очень структурированная, а поддержка менторов помогает не бросить всё на полпути.»</p>
+        </div>
+        <div class="review-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="stars">★★★★★</div>
+            <span class="review-author">Екатерина М.</span>
+            <span class="review-course">Frontend (JS)</span>
+            <p class="review-text">«Стеклянный дизайн сайта и интерактивные задачи — это любовь. Благодаря академии собрала свое первое портфолио!»</p>
+        </div>
+        <div class="review-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="stars">★★★★★</div>
+            <span class="review-author">Иван Р.</span>
+            <span class="review-course">C++ Engineer</span>
+            <p class="review-text">«Серьезный подход к обучению. Здесь не учат кликать кнопки, здесь учат думать как инженер. Рекомендую всем хардкорщикам.»</p>
+        </div>
+        <div class="review-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="stars">★★★★★</div>
+            <span class="review-author">Дмитрий Л.</span>
+            <span class="review-course">Python Start</span>
+            <p class="review-text">«Лучший старт для тех, кто вообще ничего не понимал в коде. Объяснили всё на пальцах, от переменных до циклов.»</p>
+        </div>
+        <div class="review-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="stars">★★★★★</div>
+            <span class="review-author">Ольга С.</span>
+            <span class="review-course">JS Fullstack</span>
+            <p class="review-text">«Уже через месяц после курса устроилась на стажировку! Очень помогли советы по составлению резюме и подготовке к интервью.»</p>
+        </div>
+        <div class="review-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="stars">★★★★★</div>
+            <span class="review-author">Михаил К.</span>
+            <span class="review-course">JS Fullstack</span>
+            <p class="review-text">«Работал в продажах 10 лет и решил всё поменять. Было страшно, но программа курса плавная. Сейчас я Junior разработчик!»</p>
+        </div>
+    </div>
+</section>
+
+<footer id="contacts">
+    <div class="contact-box">
+        <a href="tel:+79142406310" class="contact-item">📞 +7 (914) 240-63-10</a>
+        <a href="mailto:andreyomg2@gmail.com" class="contact-item">✉️ andreyomg2@gmail.com</a>
+    </div>
+    <p style="margin-top: 20px; opacity: 0.5;">© 2024 IT-Academy</p>
+</footer>
+
+<div class="cart-bar" id="cart-bar" style="display: none;">
+    <div id="cart-items-list" style="display: flex; flex-wrap: wrap; justify-content: center;"></div>
+    <div style="display: flex; align-items: center; gap: 30px; margin-top: 10px;">
+        <div style="font-size: 1.3rem;">Итого: <strong id="total-sum" style="color: var(--accent);">0</strong> ₽</div>
+        <button class="btn" style="background: var(--success); color: white; width: auto; padding: 10px 40px;" onclick="checkout()">Оформить заказ</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: true });
+
+    let cart = [];
+    function addToCart(name, price) {
+        if (cart.find(item => item.name === name)) return;
+        cart.push({ name, price });
+        updateUI();
+    }
+    function removeFromCart(name) {
+        cart = cart.filter(item => item.name !== name);
+        updateUI();
+    }
+    function updateUI() {
+        const cartBar = document.getElementById('cart-bar');
+        const listContainer = document.getElementById('cart-items-list');
+        cartBar.style.display = cart.length > 0 ? 'flex' : 'none';
+        listContainer.innerHTML = '';
+        let total = 0;
+        cart.forEach(item => {
+            total += item.price;
+            listContainer.innerHTML += `<div class="cart-item-tag">${item.name} <button class="remove-btn" onclick="removeFromCart('${item.name}')">×</button></div>`;
+        });
+        document.getElementById('total-sum').innerText = total.toLocaleString();
+    }
+    function checkout() {
+        alert("Заказ оформлен! Мы свяжемся с вами по адресу andreyomg2@gmail.com");
+    }
+</script>
+
+</body>
+</html>

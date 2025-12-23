@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Всё об IT и Тест на выбор языка</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --accent: #38bdf8;
+            --text: #f1f5f9;
+            --card-bg: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        h1, h2 { color: var(--accent); border-bottom: 1px solid rgba(56, 189, 248, 0.1); padding-bottom: 10px; }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .lang-item {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .lang-item h3 { color: var(--accent); margin-top: 0; }
+
+        /* Стили теста */
+        #quiz-container {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 50px;
+            border: 2px solid var(--accent);
+        }
+
+        .question { font-size: 1.3rem; margin-bottom: 25px; font-weight: bold; text-align: center; }
+        .options { display: grid; gap: 12px; }
+        
+        .opt-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .opt-btn:hover { background: var(--accent); color: var(--bg); transform: scale(1.02); }
+
+        #result {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 0.8s;
+        }
+
+        .result-title { font-size: 1.8rem; color: var(--accent); margin-bottom: 15px; }
+        .back-link { display: block; margin-top: 40px; color: var(--accent); text-decoration: none; text-align: center; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+<div class="content">
+    <h1>Что такое IT и какой путь выбрать?</h1>
+    <p>IT — это огромная вселенная. Чтобы не потеряться, давай разберем основные языки, которые мы преподаем:</p>
+
+    <div class="lang-grid">
+        <div class="lang-item">
+            <h3>🐍 Python</h3>
+            <p>Самый дружелюбный язык для новичков. Используется в искусственном интеллекте (ChatGPT создан на нем), анализе данных и автоматизации. Если хочешь быстрых результатов — это твой выбор.</p>
+        </div>
+        <div class="lang-item">
+            <h3>⚙️ C++</h3>
+            <p>Язык "тяжеловесов". На нем пишут операционные системы, крутые игры (Unreal Engine) и софт для роботов. Сложный в освоении, но дает полный контроль над компьютером.</p>
+        </div>
+        <div class="lang-item">
+            <h3>🌐 JavaScript</h3>
+            <p>Король интернета. Всё, что двигается и мигает на сайтах, сделано на JS. С ним ты сможешь создавать как внешний вид сайтов, так и их внутреннюю логику (Fullstack).</p>
+        </div>
+    </div>
+
+    <div id="quiz-container">
+        <h2 style="text-align: center; border: none;">Тест: Какой курс тебе подходит?</h2>
+        <div id="quiz-step">
+            <div class="question" id="q-text">Загрузка вопроса...</div>
+            <div class="options" id="q-options"></div>
+        </div>
+
+        <div id="result">
+            <div class="result-title">Твой идеальный выбор:</div>
+            <p id="res-text" style="font-size: 1.2rem;"></p>
+            <button class="opt-btn" style="text-align:center; width: 100%; margin-top: 20px; background: var(--accent); color: var(--bg);" onclick="window.close()">Вернуться и купить курс</button>
+        </div>
+    </div>
+
+    <a href="javascript:window.close()" class="back-link">← Закрыть это окно и вернуться на сайт</a>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "Что тебя больше вдохновляет?",
+            options: [
+                { t: "Красивые сайты и мобильные приложения", score: "js" },
+                { t: "Умные системы и роботы", score: "python" },
+                { t: "Высокая скорость и сложные игры", score: "cpp" }
+            ]
+        },
+        {
+            q: "Как ты относишься к строгости в обучении?",
+            options: [
+                { t: "Хочу творить свободно и видеть результат сразу", score: "js" },
+                { t: "Мне важна логика и простота написания", score: "python" },
+                { t: "Готов долго копаться в деталях ради мощности", score: "cpp" }
+            ]
+        },
+        {
+            q: "Чем бы ты хотел заниматься в будущем?",
+            options: [
+                { t: "Стать востребованным веб-разработчиком", score: "js" },
+                { t: "Работать с нейросетями и данными", score: "python" },
+                { t: "Разрабатывать игровые движки или ОС", score: "cpp" }
+            ]
+        }
+    ];
+
+    let currentQ = 0;
+    let scores = { python: 0, cpp: 0, js: 0 };
+
+    function renderQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('q-text').innerText = q.q;
+        const optContainer = document.getElementById('q-options');
+        optContainer.innerHTML = '';
+
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerText = opt.t;
+            btn.onclick = () => nextStep(opt.score);
+            optContainer.appendChild(btn);
+        });
+    }
+
+    function nextStep(choice) {
+        scores[choice]++;
+        currentQ++;
+        if (currentQ < questions.length) {
+            renderQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-step').style.display = 'none';
+        const resultDiv = document.getElementById('result');
+        const resText = document.getElementById('res-text');
+        resultDiv.style.display = 'block';
+
+        const winner = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+        const results = {
+            python: "Тебе определенно нужен Python! Это самый легкий старт. Ты сможешь быстро начать писать ботов и работать с ИИ.",
+            cpp: "Твой путь — суровый и мощный C++. Ты будущий инженер сложных систем и крутых игр. Это вызов для настоящих профи!",
+            js: "Твое будущее — JavaScript! Ты будешь создавать яркие и интерактивные сайты, которые увидят миллионы людей."
+        };
+
+        resText.innerText = results[winner];
+    }
+
+    renderQuestion();
+</script>
+
+</body>
+</html>
